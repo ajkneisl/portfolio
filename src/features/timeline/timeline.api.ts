@@ -2,6 +2,14 @@ import { Project, Experience } from './timeline.types'
 
 export const experiences: Experience[] = [
     {
+        year: 'Incoming',
+        title: 'Software Engineer Intern',
+        company: 'Bracco Medical Technologies',
+        tech: ['Software Engineering'],
+        icon: '/bracco.svg',
+        link: 'https://braccomedtech.com'
+    },
+    {
         year: 'June 2026 — Aug 2026',
         title: 'Software Developer Intern',
         company: 'RBC Wealth Management',

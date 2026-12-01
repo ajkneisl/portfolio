@@ -2,18 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title, description, canonical and social text are filled per page from src/features/seo/pageMeta.ts. -->
+    <title>AJ Kneisl</title>
+    <meta name="description" content="" />
+    <link rel="canonical" href="https://ajkneisl.dev/" />
+
+    <meta name="author" content="AJ Kneisl" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AJ Kneisl" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="AJ Kneisl" />
+    <meta property="og:description" content="" />
+    <meta property="og:url" content="https://ajkneisl.dev/" />
+    <meta property="og:image" content="https://ajkneisl.dev/favicon.png" />
+    <meta property="og:image:alt" content="AJ Kneisl" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="AJ Kneisl" />
+    <meta name="twitter:description" content="" />
+    <meta name="twitter:image" content="https://ajkneisl.dev/favicon.png" />
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "AJ Kneisl",
+            "url": "https://ajkneisl.dev/",
+            "image": "https://ajkneisl.dev/favicon.png",
+            "jobTitle": "Computer Science Student",
+            "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Minnesota", "url": "https://umn.edu" },
+            "sameAs": ["https://github.com/ajkneisl", "https://linkedin.com/in/ajkn"]
+        }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
         rel="stylesheet">
-
-    <title>AJ Kneisl</title>
 </head>
 <body>
+<noscript>AJ Kneisl, Computer Science student at the University of Minnesota. <a href="https://github.com/ajkneisl">GitHub</a> · <a href="https://linkedin.com/in/ajkn">LinkedIn</a> · <a href="mailto:aj@knei.sl">aj@knei.sl</a></noscript>
 <div id="root"></div>
 <script type="module" src="/src/index.tsx"></script>
 </body>

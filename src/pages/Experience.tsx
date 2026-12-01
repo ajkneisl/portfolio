@@ -2,10 +2,14 @@ import { Link } from 'react-router'
 import { experiences, experienceSlug } from '../features/timeline/timeline.api'
 import { hasExperienceContent } from '../features/timeline/projectContent'
 import RowIcon from '../features/timeline/RowIcon'
+import { experienceMeta } from '../features/seo/pageMeta'
+import useDocumentMeta from '../features/seo/useDocumentMeta'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function Experience() {
+    useDocumentMeta(experienceMeta)
+
     return (
         <section className="projects">
             <h1>Experience</h1>

@@ -43,13 +43,29 @@ const renderProjects = () => {
 
 describe("<Site />", () => {
     describe("home", () => {
-        it("has no name heading, headshot or experience list", () => {
+        it("has no name heading or experience list", () => {
             renderAt("/")
             const main = within(screen.getByRole("main"))
 
             expect(main.queryByRole("heading", { level: 1 })).toBeNull()
-            expect(main.queryByAltText("AJ Kneisl")).toBeNull()
             expect(main.queryByText(/Experience/)).toBeNull()
+        })
+
+        it("shows the GitHub avatar as a headshot", () => {
+            renderAt("/")
+
+            expect(within(screen.getByRole("main")).getByAltText("AJ Kneisl")).toHaveAttribute(
+                "src",
+                expect.stringContaining("avatars.githubusercontent.com/u/36061227")
+            )
+        })
+
+        it("links to Bracco Medical Technologies in a new tab", () => {
+            renderAt("/")
+
+            const link = screen.getByRole("link", { name: "Bracco Medical Technologies" })
+            expect(link).toHaveAttribute("href", "https://braccomedtech.com")
+            expect(link).toHaveAttribute("target", "_blank")
         })
 
         it.each([

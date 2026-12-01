@@ -4,6 +4,8 @@ import { projectsByYear, projectSlug } from '../features/timeline/timeline.api'
 import { hasContent } from '../features/timeline/projectContent'
 import RowIcon from '../features/timeline/RowIcon'
 import type { Project } from '../features/timeline/timeline.types'
+import { projectsMeta } from '../features/seo/pageMeta'
+import useDocumentMeta from '../features/seo/useDocumentMeta'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -36,6 +38,7 @@ function ProjectRow({ proj, groupYear }: { proj: Project; groupYear: number }) {
 }
 
 export default function Projects() {
+    useDocumentMeta(projectsMeta)
     const groups = projectsByYear()
     // Only the newest year starts open.
     const [open, setOpen] = useState<Set<number>>(() => new Set(groups.slice(0, 1).map((g) => g.year)))

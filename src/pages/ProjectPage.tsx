@@ -1,12 +1,16 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { findProject, projectSlug } from '../features/timeline/timeline.api'
 import { projectContent } from '../features/timeline/projectContent'
+import { notFoundMeta, projectPageMeta } from '../features/seo/pageMeta'
+import useDocumentMeta from '../features/seo/useDocumentMeta'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function ProjectPage() {
     const project = findProject(useParams().slug)
     const content = project && projectContent(projectSlug(project))
+    const { pathname } = useLocation()
+    useDocumentMeta(project && content ? projectPageMeta(project) : notFoundMeta(pathname))
 
     if (!project || !content) {
         return (

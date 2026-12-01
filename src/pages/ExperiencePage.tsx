@@ -1,12 +1,16 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { findExperience, experienceSlug } from '../features/timeline/timeline.api'
 import { experienceContent } from '../features/timeline/projectContent'
+import { experiencePageMeta, notFoundMeta } from '../features/seo/pageMeta'
+import useDocumentMeta from '../features/seo/useDocumentMeta'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function ExperiencePage() {
     const exp = findExperience(useParams().slug)
     const content = exp && experienceContent(experienceSlug(exp))
+    const { pathname } = useLocation()
+    useDocumentMeta(exp && content ? experiencePageMeta(exp) : notFoundMeta(pathname))
 
     if (!exp || !content) {
         return (

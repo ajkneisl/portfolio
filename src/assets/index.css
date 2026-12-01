@@ -86,6 +86,28 @@ main {
     padding: 4rem 0 2rem;
 }
 
+/* Intro text on the left, headshot on the right. */
+.intro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.intro-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.avatar {
+    flex-shrink: 0;
+    display: block;
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    background: var(--rule);
+}
+
 .gallery {
     margin-top: 3.5rem;
 }
@@ -614,6 +636,14 @@ main {
         white-space: normal;
     }
 
+    .intro {
+        gap: 1.25rem;
+    }
+
+    .avatar {
+        width: 5rem;
+        height: 5rem;
+    }
 
 
     .prints {
