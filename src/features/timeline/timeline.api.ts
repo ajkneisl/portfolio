@@ -79,6 +79,20 @@ export const projects: Project[] = [
         icon: '/projects/allersight.svg'
     },
     {
+        year: '2026',
+        title: 'ACTS',
+        subtitle: 'Two-way sync between Apple Calendar and Todoist.',
+        tech: ['Kotlin', 'Docker'],
+        githubLink: 'https://github.com/ajkneisl/acts'
+    },
+    {
+        year: '2026',
+        title: 'Obsididraw',
+        subtitle: 'Handwritten notes saved straight into an Obsidian.',
+        tech: ['Swift', 'iPadOS', 'TypeScript', 'Obsidian'],
+        githubLink: 'https://github.com/ajkneisl/obsididraw'
+    },
+    {
 
         year: '2025',
         title: 'Echoes',
